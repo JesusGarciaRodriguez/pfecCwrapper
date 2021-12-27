@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "Zp.h"
+#include <Zp.h>
 
 int main() {
     Zp *a = zpFromInt(5);

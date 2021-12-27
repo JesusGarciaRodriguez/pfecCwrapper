@@ -2,24 +2,40 @@ cmake_minimum_required(VERSION 3.5)
 
 project(pfeclib VERSION 0.0.1 DESCRIPTION "Wrapper library for pairing-friendly EC arithmetic")
 
+# Fix for sh.exe in path
+set(DCMAKE_SH="CMAKE_SH-NOTFOUND")
+
+# Set folder paths
 SET(SRC_PATH "${CMAKE_CURRENT_SOURCE_DIR}/src")
-
 SET(HEADER_PATH "${CMAKE_CURRENT_SOURCE_DIR}/include")
+SET(LIB_PATH "${CMAKE_CURRENT_SOURCE_DIR}/lib")
 
+# Includes
 include_directories(${HEADER_PATH})
 
-add_library(pfec STATIC 
-        "${SRC_PATH}/AMCLcore/Zp.c")
+# Add libraries' subdirectories
+add_subdirectory("${LIB_PATH}/Miracl_BLS12381_32b")
 
+# Miracle Core BLS381_32bits instantiation
+SET(M_BLS381_32 "pfec_Miracl_Bls381_32")
+
+add_library(M_BLS381_32 STATIC 
+        "${SRC_PATH}/Miracl_BLS12381_32b/Zp.c")
+
+target_link_libraries(M_BLS381_32
+        mcbls381_32b)
+
+# Example test
 add_executable(example_test 
         "${SRC_PATH}/example/main_test.c")
 
 target_link_libraries(example_test
-        pfec)
+        M_BLS381_32)
 
-set_target_properties( pfec example_test
-    PROPERTIES
-    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/output/lib"
-    LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/output/lib"
-    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/output/bin"
+# Modifying output folders for libs/binaries
+set_target_properties(M_BLS381_32 example_test
+PROPERTIES
+ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/output/lib"
+LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/output/lib"
+RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/output/bin"
 )
