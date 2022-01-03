@@ -1,13 +1,19 @@
 #include <stdio.h>
 #include <Zp.h>
+#include <g1.h>
 
 int main() {
     Zp *a = zpFromInt(5);
     Zp *b = zpFromInt(8);
-    add( a, b );
+    zpAdd(a,b);
 
     printf( "sum is ");
-    print(a);
+    zpPrint(a);
     printf("\n");
+    zpFree(a);
+    zpFree(b);
+    G1 *g=g1Generator();
+    g1Print(g);
+    g1Free(g);
     return 0;
 }

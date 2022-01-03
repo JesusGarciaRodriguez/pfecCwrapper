@@ -1,0 +1,65 @@
+#ifndef G1_H
+#define G1_H
+
+#include <Zp.h> 
+
+/**
+ * Encapsulated declaration of type G1, which represents elements from G1 of the pairing
+ */
+typedef struct G1Impl G1;
+
+
+/**
+ * @brief Generates a copy of the group generator. Can be safely modified . Has to be destroyed after usage
+ * 
+ * @return 
+ */
+G1* g1Generator();
+
+/**
+ * @brief Generates a hashed G1 point from bytes. Has to be destroyed after usage
+ * 
+ * @return 
+ */
+G1* hashToG1(char *bytes);
+
+/**
+ * @brief Addition within the curve a+b
+ * 
+ * @param a First operand, will be modified to the resulting value
+ * @param b Second operand, not modified
+ */
+void g1Add(G1* a, G1* b);
+
+/**
+ * @brief Subtraction within the curve a-b
+ * 
+ * @param a First operand, will be modified to the resulting value
+ * @param b Second operand, not modified
+ */
+void g1Sub(G1* a, G1* b);
+
+/**
+ * @brief Multiplication [b]a
+ * 
+ * @param a EC point, will be modified to the resulting value
+ * @param b Second operand, not modified
+ */
+void g1Mul(G1* a, Zp* b);
+
+/**
+ * @brief Output to stdout G1 (for testing)
+ * 
+ * @param e 
+ */
+void g1Print(G1* e);
+
+
+/**
+ * @brief Destroy Zp element, freeing memory (from malloc etc.) as needed. Depending on internal structure might be equivalent to free(e)
+ * 
+ * @param e 
+ */
+void g1Free(G1* e);
+
+#endif 

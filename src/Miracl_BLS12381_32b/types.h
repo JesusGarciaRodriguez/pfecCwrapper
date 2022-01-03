@@ -1,0 +1,16 @@
+#ifndef TYPES_H
+#define TYPES_H
+
+#include <../lib/Miracl_BLS12381_32b/big_384_29.h>
+#include <../lib/Miracl_BLS12381_32b/ecp_BLS12381.h>
+
+
+struct ZpImpl{
+    BIG_384_29 z;
+};
+
+struct G1Impl{
+    ECP_BLS12381 *p;
+};
+
+#endif

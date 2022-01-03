@@ -19,8 +19,12 @@ add_subdirectory("${LIB_PATH}/Miracl_BLS12381_32b")
 # Miracle Core BLS381_32bits instantiation
 SET(M_BLS381_32 "pfec_Miracl_Bls381_32")
 
+SET(M_BLS381_32_SRC_PATH "${SRC_PATH}/Miracl_BLS12381_32b")
+
 add_library(M_BLS381_32 STATIC 
-        "${SRC_PATH}/Miracl_BLS12381_32b/Zp.c")
+        "${M_BLS381_32_SRC_PATH}/types.h"
+        "${M_BLS381_32_SRC_PATH}/Zp.c"
+        "${M_BLS381_32_SRC_PATH}/g1.c")
 
 target_link_libraries(M_BLS381_32
         mcbls381_32b)

@@ -1,0 +1,44 @@
+#include <g1.h>
+#include "types.h"
+#include <stdio.h>
+#include <stdlib.h>
+
+
+G1* g1Generator(){
+    G1 *r=malloc(sizeof(G1));
+    r->p=malloc(sizeof(ECP_BLS12381));
+    ECP_BLS12381_generator(r->p);
+    return r;
+}
+
+G1* hashToG1(char *bytes){
+    /*
+    G1 *r=malloc(sizeof(G1));
+    r->p=malloc(sizeof(ECP_BLS12381));
+    //Create octet from bytes 
+    ECP_BLS12381_mapit(r->p, octet *w);
+    return r;
+    */
+}
+
+
+void g1Add (G1 *a, G1 *b){
+    ECP_BLS12381_add(a->p,b->p); 
+}
+
+void g1Sub (G1 *a, G1 *b){
+    ECP_BLS12381_sub(a->p,b->p); 
+}
+
+void g1Mul (G1 *a, Zp *b){
+    ECP_BLS12381_mul(a->p,b->z); 
+}
+
+void g1Print(G1 *e){
+    ECP_BLS12381_outputxyz(e->p);
+}
+
+void g1Free(G1* e){
+    free(e->p);
+    free(e);
+}

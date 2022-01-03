@@ -1,31 +1,44 @@
 #ifndef ZP_H
 #define ZP_H
 
-
+/**
+ * Encapsulated declaration of type Zp, which represents integers modulo p, p prime 
+ * The internal management of modular expressions is up to implementation, but it must conceptually work as if everything is always being computed within the field Zp
+ */
 typedef struct ZpImpl Zp;
 
+// TODO Complete: genrandom, inverse, neg, isUnity, genOne, pow...
+
 /**
- * @brief Zp from integer. 
+ * @brief Zp from integer. Has to be destroyed after usage
  * 
  * @param a Integer
  * @return Zp Resulting Zp
  */
-Zp* zpFromInt (int a);
+Zp* zpFromInt(int a);
 
 /**
- * @brief Addition p+=q
+ * @brief Addition a+=b (mod p)
  * 
- * @param p First operand, will be modified to the resulting value
- * @param q Second operand, not modified
+ * @param a First operand, will be modified to the resulting value
+ * @param b Second operand, not modified
  */
-void add (Zp* p, Zp* q);
+void zpAdd(Zp* a, Zp* b);
+
+/**
+ * @brief Multiplication a*=b (mod p)
+ * 
+ * @param a First operand, will be modified to the resulting value
+ * @param b Second operand, not modified
+ */
+void zpMul(Zp* a, Zp* b);
 
 /**
  * @brief Output to stdout Zp (for testing)
  * 
  * @param e 
  */
-void print(Zp* e);
+void zpPrint(Zp* e);
 
 
 /**
