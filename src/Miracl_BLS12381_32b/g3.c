@@ -1,0 +1,30 @@
+#include <g3.h>
+#include "types.h"
+#include <stdio.h>
+#include <stdlib.h>
+
+
+G3* g3One(){
+    G3 *r=malloc(sizeof(G3));
+    r->z=malloc(sizeof(FP12_BLS12381));
+    FP12_BLS12381_one(r->z);
+    return r;
+}
+
+void g3Mul(G3 *a, G3 *b){
+    FP12_BLS12381_mul(a->z,b->z); 
+}
+
+void g3Exp (G3 *a, Zp *b){
+    // Miracl core's pow does not modify second operand
+    FP12_BLS12381_pow(a->z,a->z,b->z); 
+}
+
+void g3Print(G3 *e){
+    FP12_BLS12381_output(e->z);
+}
+
+void g3Free(G3* e){
+    free(e->z);
+    free(e);
+}

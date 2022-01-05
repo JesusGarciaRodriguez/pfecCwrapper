@@ -3,6 +3,8 @@
 
 #include <../lib/Miracl_BLS12381_32b/big_384_29.h>
 #include <../lib/Miracl_BLS12381_32b/ecp_BLS12381.h>
+#include <../lib/Miracl_BLS12381_32b/ecp2_BLS12381.h>
+#include <../lib/Miracl_BLS12381_32b/fp12_BLS12381.h>
 
 
 struct ZpImpl{
@@ -11,6 +13,14 @@ struct ZpImpl{
 
 struct G1Impl{
     ECP_BLS12381 *p;
+};
+
+struct G2Impl{
+    ECP2_BLS12381 *p;
+};
+
+struct G3Impl{
+    FP12_BLS12381 *z;
 };
 
 #endif

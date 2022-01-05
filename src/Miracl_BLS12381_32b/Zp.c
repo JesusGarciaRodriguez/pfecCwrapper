@@ -8,6 +8,7 @@
 //Modulus_BLS12381
 
 extern const BIG_384_29 P;
+//TODO operations with P discard const (though it is not modified)
 
 // TODO Not very efficient. We should try to manage internally modules (e.g., not applying modulo until it is necessary because of underlying representation)
 // TODO Check Field Point in miracl/core 

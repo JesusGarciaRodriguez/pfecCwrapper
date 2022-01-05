@@ -1,0 +1,57 @@
+#ifndef G3_H
+#define G3_H
+
+#include <Zp.h> 
+
+/**
+ * Encapsulated declaration of type G3, which represents elements from G3 of the pairing
+ */
+typedef struct G3Impl G3;
+
+/**
+ * @brief Generates a copy of the unity. Can be safely modified . Has to be destroyed after usage
+ * 
+ * @return 
+ */
+G3* g3One();
+
+/**
+ * @brief Multiplicative operation 
+ * 
+ * @param a First operand, will be modified to the resulting value
+ * @param b Second operand, not modified
+ */
+void g3Mul(G3* a, G3* b);
+
+/**
+ * @brief Exponentiation a^b
+ * 
+ * @param a EC point, will be modified to the resulting value
+ * @param b Second operand, not modified
+ */
+void g3Exp(G3* a, Zp* b);
+
+/**	@brief Tests for equality of two G3 elements
+ *
+	@param a instance to be compared
+	@param b instance to be compared
+	@return 1 if a=b, else returns 0
+ */
+int g3equals(G3* a, G3* b);
+
+/**
+ * @brief Output to stdout G3 (for testing)
+ * 
+ * @param e 
+ */
+void g3Print(G3* e);
+
+
+/**
+ * @brief Destroy Zp element, freeing memory (from malloc etc.) as needed. Depending on internal structure might be equivalent to free(e)
+ * 
+ * @param e 
+ */
+void g3Free(G3* e);
+
+#endif 

@@ -2,6 +2,9 @@ cmake_minimum_required(VERSION 3.5)
 
 project(pfeclib VERSION 0.0.1 DESCRIPTION "Wrapper library for pairing-friendly EC arithmetic")
 
+# C11
+set(CMAKE_C_STANDARD 11)
+
 # Fix for sh.exe in path
 set(DCMAKE_SH="CMAKE_SH-NOTFOUND")
 
@@ -24,7 +27,10 @@ SET(M_BLS381_32_SRC_PATH "${SRC_PATH}/Miracl_BLS12381_32b")
 add_library(M_BLS381_32 STATIC 
         "${M_BLS381_32_SRC_PATH}/types.h"
         "${M_BLS381_32_SRC_PATH}/Zp.c"
-        "${M_BLS381_32_SRC_PATH}/g1.c")
+        "${M_BLS381_32_SRC_PATH}/g1.c"
+        "${M_BLS381_32_SRC_PATH}/g2.c"
+        "${M_BLS381_32_SRC_PATH}/g3.c"
+        "${M_BLS381_32_SRC_PATH}/pair.c")
 
 target_link_libraries(M_BLS381_32
         mcbls381_32b)
