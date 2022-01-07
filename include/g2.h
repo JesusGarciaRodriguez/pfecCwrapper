@@ -10,18 +10,20 @@ typedef struct G2Impl G2;
 
 
 /**
- * @brief Generates a copy of the group generator. Can be safely modified . Has to be destroyed after usage
+ * @brief Generates a copy of the group generator. Can be safely modified . Has to be freed after usage
  * 
  * @return 
  */
 G2* g2Generator();
 
 /**
- * @brief Generates a hashed G2 point from bytes. Has to be destroyed after usage
+ * @brief Generates a hashed G" point from bytes. Has to be freed after usage
  * 
+ * @param bytes Byte array 
+ * @param n Number of bytes
  * @return 
  */
-G2* hashToG2(char *bytes);
+G2* hashToG2(char *bytes, int n);
 
 /**
  * @brief Addition within the curve a+b

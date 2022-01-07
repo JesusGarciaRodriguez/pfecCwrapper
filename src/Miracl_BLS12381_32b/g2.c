@@ -11,14 +11,12 @@ G2* g2Generator(){
     return r;
 }
 
-G2* hashToG2(char *bytes){
-    /*
+G2* hashToG2(char *bytes, int n){
+    octet o = {n, n, bytes};
     G2 *r=malloc(sizeof(G2));
     r->p=malloc(sizeof(ECP2_BLS12381));
-    //Create octet from bytes 
-    ECP2_BLS12381_mapit(r->p, octet *w);
+    //ECP2_BLS12381_mapit(r->p, &o); //TODO Seems to not be implemented yet. Check "standards" and our Java impl
     return r;
-    */
 }
 
 

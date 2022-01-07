@@ -10,7 +10,7 @@ typedef struct ZpImpl Zp;
 // TODO Complete: genrandom, inverse, neg, isUnity, genOne, pow...
 
 /**
- * @brief Zp from integer. Has to be destroyed after usage
+ * @brief Zp from integer. Has to be freed after usage
  * 
  * @param a Integer
  * @return Zp Resulting Zp
@@ -34,6 +34,22 @@ void zpAdd(Zp* a, Zp* b);
 void zpMul(Zp* a, Zp* b);
 
 /**
+ * @brief Checks a=b in Zp
+ * 
+ * @param a First element
+ * @param b Second element
+ * @returns 1 if equal 0 if not
+ */
+int zpEquals(Zp* a, Zp* b);
+
+/**
+ * @brief Copies Zp element. Result has to be freed after usage
+ * 
+ * @param a Zp element to be copied
+ */
+Zp* zpCopy(Zp* a);
+
+/**
  * @brief Output to stdout Zp (for testing)
  * 
  * @param e 
@@ -46,6 +62,6 @@ void zpPrint(Zp* e);
  * 
  * @param e 
  */
-void zpFree(Zp* e);
+void zpFree(Zp* e); 
 
 #endif 

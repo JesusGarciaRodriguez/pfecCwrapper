@@ -23,6 +23,20 @@ void zpMul (Zp *a, Zp *b){
     BIG_384_29_modmul(a->z,a->z,b->z,P); 
 }
 
+//TODO RANDOM BIG_384_29_randomnum(BIG_384_29 x, BIG_384_29 n, csprng *r);
+
+
+int zpEquals(Zp* a, Zp* b){
+    return BIG_384_29_comp(a->z,b->z)==0;
+}
+
+Zp* zpCopy(Zp* a){
+    Zp * r=malloc(sizeof(Zp));
+    BIG_384_29_copy(r->z,a->z);
+    return r;
+}
+
+
 Zp* zpFromInt (int a){
     Zp * r=malloc(sizeof(Zp));
     BIG_384_29_zero(r->z);

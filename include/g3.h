@@ -9,7 +9,7 @@
 typedef struct G3Impl G3;
 
 /**
- * @brief Generates a copy of the unity. Can be safely modified . Has to be destroyed after usage
+ * @brief Generates a copy of the unity. Can be safely modified . Has to be freed after usage
  * 
  * @return 
  */

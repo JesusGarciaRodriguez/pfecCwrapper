@@ -11,16 +11,13 @@ G1* g1Generator(){
     return r;
 }
 
-G1* hashToG1(char *bytes){
-    /*
+G1* hashToG1(char *bytes, int n){
+    octet o = {n, n, bytes};
     G1 *r=malloc(sizeof(G1));
     r->p=malloc(sizeof(ECP_BLS12381));
-    //Create octet from bytes 
-    ECP_BLS12381_mapit(r->p, octet *w);
+    //ECP_BLS12381_mapit(r->p, &o); //TODO Seems to not be implemented yet. Check "standards" and our Java impl
     return r;
-    */
-}
-
+} 
 
 void g1Add (G1 *a, G1 *b){
     ECP_BLS12381_add(a->p,b->p); 

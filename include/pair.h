@@ -7,7 +7,7 @@
 
 
 /**
- * @brief Pairing operation result=e(a,b). Result is a generated G3 element that must be destroyed after use
+ * @brief Pairing operation result=e(a,b). Result is a generated G3 element that must be freed after use
  * 
  * @param a First operand (G1)
  * @param b Second operand (G2)
@@ -15,7 +15,7 @@
 G3* pair(G1 *a, G2 *b);
 
 /**
- * @brief Multi-pairing operation result=PI(e(a_i,b_i)). Result is a generated G3 element that must be destroyed after use
+ * @brief Multi-pairing operation result=PI(e(a_i,b_i)). Result is a generated G3 element that must be freed after use
  *  
  * 
  * @param a Array of operands from G1

@@ -439,7 +439,7 @@ extern void BIG_384_29_ctmod(BIG_384_29 x, BIG_384_29 n, int bd);
 
 /**	@brief  x=y mod n - constant time for fixed bd
  *
-	Slow but rarely used. y is destroyed.
+	Slow but rarely used. y is freed.
 	@param x BIG number, on exit = y mod n
 	@param y DBIG number
 	@param n Modulus
@@ -458,7 +458,7 @@ extern void BIG_384_29_ctsdiv(BIG_384_29 x,BIG_384_29 n,int bd);
 
 /**	@brief  x=y/n - constant time for fixed bd
  *
-	Slow but rarely used. y is destroyed.
+	Slow but rarely used. y is freed.
 	@param x BIG number, on exit = y/n
 	@param y DBIG number
 	@param n Modulus
@@ -483,7 +483,7 @@ extern void BIG_384_29_mod(BIG_384_29 x, BIG_384_29 n);
 extern void BIG_384_29_sdiv(BIG_384_29 x, BIG_384_29 n);
 /**	@brief  x=y mod n - output normalised (Variable Time)
  *
-	Slow but rarely used. y is destroyed.
+	Slow but rarely used. y is freed.
 	@param x BIG number, on exit = y mod n
 	@param y DBIG number
 	@param n Modulus
@@ -491,7 +491,7 @@ extern void BIG_384_29_sdiv(BIG_384_29 x, BIG_384_29 n);
 extern void BIG_384_29_dmod(BIG_384_29 x, DBIG_384_29 y, BIG_384_29 n);
 /**	@brief  x=y/n - output normalised (Variable Time)
  *
-	Slow but rarely used. y is destroyed.
+	Slow but rarely used. y is freed.
 	@param x BIG number, on exit = y/n
 	@param y DBIG number
 	@param n Modulus
