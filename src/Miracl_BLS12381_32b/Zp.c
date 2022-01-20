@@ -13,6 +13,20 @@ extern const BIG_384_29 P;
 // TODO Not very efficient. We should try to manage internally modules (e.g., not applying modulo until it is necessary because of underlying representation)
 // TODO Check Field Point in miracl/core 
 
+Zp* zpFromInt (int a){
+    Zp * r=malloc(sizeof(Zp));
+    BIG_384_29_zero(r->z);
+    BIG_384_29_inc(r->z,a);
+    BIG_384_29_mod(r->z,P);
+    return r;
+}
+
+Zp* zpRandom(ranGen *rg){
+    Zp *r=malloc(sizeof(Zp));
+    BIG_384_29_randomnum(r->z,P,rg->rg);
+    return r;
+}
+
 void zpAdd (Zp *a, Zp *b){
     // Have to be careful with this kind of call (add method supports "overwriting", but need to investigate whether the whole library is designed that way)
     BIG_384_29_modadd(a->z,a->z,b->z,P); 
@@ -33,15 +47,6 @@ int zpEquals(Zp* a, Zp* b){
 Zp* zpCopy(Zp* a){
     Zp * r=malloc(sizeof(Zp));
     BIG_384_29_copy(r->z,a->z);
-    return r;
-}
-
-
-Zp* zpFromInt (int a){
-    Zp * r=malloc(sizeof(Zp));
-    BIG_384_29_zero(r->z);
-    BIG_384_29_inc(r->z,a);
-    BIG_384_29_mod(r->z,P);
     return r;
 }
 

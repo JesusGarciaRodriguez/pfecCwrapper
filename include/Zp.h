@@ -1,5 +1,6 @@
 #ifndef ZP_H
 #define ZP_H
+#include <utils.h>
 
 /**
  * Encapsulated declaration of type Zp, which represents integers modulo p, p prime 
@@ -16,6 +17,14 @@ typedef struct ZpImpl Zp;
  * @return Zp Resulting Zp
  */
 Zp* zpFromInt(int a);
+
+/**
+ * @brief Generate random Zp. Has to be freed after usage
+ * 
+ * @param rg Random Generator
+ * @return 
+ */
+Zp* zpRandom(ranGen *rg);
 
 /**
  * @brief Addition a+=b (mod p)

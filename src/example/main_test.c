@@ -17,6 +17,11 @@ int main() {
     printf("\n");
     zpFree(a);
     zpFree(b);
+    a=zpRandom(rgInit(bytes,sizeof(bytes)/sizeof(bytes[0])));
+    printf("Random Zp\n");
+    zpPrint(a);
+    printf("\n");
+    zpFree(a);
     G1 *g=g1Generator();
     printf("G1 generator\n");
     g1Print(g);

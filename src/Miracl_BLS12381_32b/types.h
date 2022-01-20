@@ -23,4 +23,8 @@ struct G3Impl{
     FP12_BLS12381 *z;
 };
 
+struct ranGen{
+    csprng  *rg;
+};
+
 #endif
