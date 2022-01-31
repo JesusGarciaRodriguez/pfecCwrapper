@@ -8,10 +8,25 @@ add_library(
         IMPORTED GLOBAL
     )
 
-set_target_properties(
+    
+if (WIN32)
+    set_target_properties(
     ${PROJECT_NAME} 
         PROPERTIES 
-        IMPORTED_LOCATION "${CMAKE_CURRENT_LIST_DIR}/core.a"
+        IMPORTED_LOCATION "${CMAKE_CURRENT_LIST_DIR}/core_win.a"
     )
+endif (WIN32)
+
+
+if (UNIX)
+    set_target_properties(
+    ${PROJECT_NAME} 
+        PROPERTIES 
+        IMPORTED_LOCATION "${CMAKE_CURRENT_LIST_DIR}/core_unix.a"
+    )
+endif (UNIX)
+
+
+
 
 target_include_directories(${PROJECT_NAME} INTERFACE "${CMAKE_CURRENT_LIST_DIR}")

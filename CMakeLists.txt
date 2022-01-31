@@ -47,17 +47,17 @@ target_link_libraries(example_test
         ${M_BLS381_32})
 
 # Testing (with cmocka)
-#enable_testing()
-#add_subdirectory("${TEST_PATH_WRAPPER}/cmocka")
+enable_testing()
+add_subdirectory("${TEST_PATH_WRAPPER}/cmocka")
 
-#add_cmocka_test(testWithCmocka 
-#                SOURCES "${TEST_PATH_WRAPPER}/main.c" 
-#                LINK_LIBRARIES ${M_BLS381_32} cmocka)
+add_cmocka_test(testWithCmocka 
+                SOURCES "${TEST_PATH_WRAPPER}/main.c" 
+                LINK_LIBRARIES ${M_BLS381_32} cmocka)
 
 # Modifying output folders for libs/binaries
-#set_target_properties(${M_BLS381_32} example_test testWithCmocka
-#PROPERTIES
-#ARCHIVE_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/output/lib"
-#LIBRARY_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/output/lib"
-#RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/output/bin"
-#)
+set_target_properties(${M_BLS381_32} example_test
+PROPERTIES
+ARCHIVE_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/output/lib"
+LIBRARY_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/output/lib"
+RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/output/bin"
+)
