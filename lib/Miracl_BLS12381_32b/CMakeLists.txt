@@ -13,7 +13,7 @@ if (WIN32)
     set_target_properties(
     ${PROJECT_NAME} 
         PROPERTIES 
-        IMPORTED_LOCATION "${CMAKE_CURRENT_LIST_DIR}/core_win.a"
+        IMPORTED_LOCATION "${CMAKE_CURRENT_LIST_DIR}/core_win_alternative.a"
     )
 endif (WIN32)
 
