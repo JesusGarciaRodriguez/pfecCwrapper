@@ -2,7 +2,7 @@
 Wrapper for pairing-friendly EC arithmetic in C, instanciated with miracl/core's BLS12-381 implementation
 
 ## Instalation and build
-To be able to properly generate/run test you need to complete the installation steps for cmocka /included in test/cmocka/INSTALL.md
+To be able to properly generate/run test you need to complete the installation steps for cmocka /included in test/cmocka/INSTALL.md (if you are on Windows, you will have to update the path to the cmocka dll in CMakeLists.txt for correct excution of the tests, or manually copy the dll to the build directory).
 
 Build the cmake project:
 ```sh

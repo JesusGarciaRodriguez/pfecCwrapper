@@ -6,6 +6,8 @@
  */
 typedef struct ranGen ranGen;
 
+//TODO One or multiple functions to recover information (depending on how we model it) about the concrete implementation
+
 /**
  * @brief Initialize a ranGen (random generator) with seed. Must be freed after usage.
  * 
