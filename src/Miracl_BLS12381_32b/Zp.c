@@ -50,6 +50,10 @@ Zp* zpCopy(Zp* a){
     return r;
 }
 
+void zpCopyValue(Zp* a,Zp* b){
+    BIG_384_29_copy(a->z,b->z);
+}
+
 void zpPrint(Zp *e){
     BIG_384_29_output(e->z);
 }

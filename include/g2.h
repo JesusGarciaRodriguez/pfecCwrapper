@@ -49,6 +49,22 @@ void g2Sub(G2* a, G2* b);
  */
 void g2Mul(G2* a, Zp* b);
 
+
+/**
+ * @brief Copies G2 element. Result has to be freed after usage
+ * 
+ * @param a G2 element to be copied
+ */
+G2* g2Copy(G2* a);
+
+/**
+ * @brief Overwrite a value to b (no new memory is reserved)
+ * 
+ * @param a G2 element, after method a=b
+ * @param b G2 element, not modified
+ */
+void g2CopyValue(G2* a, G2* b);
+
 /**
  * @brief Output to stdout G2 (for testing)
  * 

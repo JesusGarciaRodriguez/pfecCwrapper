@@ -50,6 +50,21 @@ void g1Sub(G1* a, G1* b);
 void g1Mul(G1* a, Zp* b);
 
 /**
+ * @brief Copies G1 element. Result has to be freed after usage
+ * 
+ * @param a G1 element to be copied
+ */
+G1* g1Copy(G1* a);
+
+/**
+ * @brief Overwrite a value to b (no new memory is reserved)
+ * 
+ * @param a G1 element, after method a=b
+ * @param b G1 element, not modified
+ */
+void g1CopyValue(G1* a,G1* b);
+
+/**
  * @brief Output to stdout G1 (for testing)
  * 
  * @param e 

@@ -58,6 +58,15 @@ int zpEquals(Zp* a, Zp* b);
  */
 Zp* zpCopy(Zp* a);
 
+
+/**
+ * @brief Overwrite a value to b (no new memory is reserved)
+ * 
+ * @param a Zp element, after method a=b
+ * @param b Zp element, not modified
+ */
+void zpCopyValue(Zp* a,Zp* b);
+
 /**
  * @brief Output to stdout Zp (for testing)
  * 

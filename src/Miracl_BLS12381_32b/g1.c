@@ -31,6 +31,17 @@ void g1Mul (G1 *a, Zp *b){
     ECP_BLS12381_mul(a->p,b->z); 
 }
 
+G1* g1Copy(G1* a){
+    G1 * res=malloc(sizeof(G1));
+    res->p=malloc(sizeof(ECP_BLS12381));
+    ECP_BLS12381_copy(res->p,a->p);
+    return res;
+}
+
+void g1CopyValue(G1* a,G1* b){
+    ECP_BLS12381_copy(a->p,b->p);
+}
+
 void g1Print(G1 *e){
     ECP_BLS12381_outputxyz(e->p);
 }
