@@ -32,6 +32,18 @@ void g2Mul (G2 *a, Zp *b){
     ECP2_BLS12381_mul(a->p,b->z); 
 }
 
+
+void g2InvMul(G2* a, Zp* b){
+    Zp aux;
+    BIG_384_29_copy(aux.z,b->z);
+    zpNeg(&aux);
+    ECP2_BLS12381_mul(a->p,aux.z); 
+}
+
+g2IsUnity(G2* a){
+    return ECP2_BLS12381_isinf(a->p);
+}
+
 G2* g2Copy(G2* a){
     G2 * res=malloc(sizeof(G2));
     res->p=malloc(sizeof(ECP2_BLS12381));

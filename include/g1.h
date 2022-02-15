@@ -50,6 +50,22 @@ void g1Sub(G1* a, G1* b);
 void g1Mul(G1* a, Zp* b);
 
 /**
+ * @brief Inverse multiplication [-b]a
+ * 
+ * @param a EC point, will be modified to the resulting value
+ * @param b Second operand, not modified
+ */
+void g1InvMul(G1* a, Zp* b);
+
+/**
+ * @brief Check if element is unity
+ * 
+ * @param a EC point
+ * @return 1 if unity, 0 if not
+ */
+int g1IsUnity(G1* a);
+
+/**
  * @brief Copies G1 element. Result has to be freed after usage
  * 
  * @param a G1 element to be copied

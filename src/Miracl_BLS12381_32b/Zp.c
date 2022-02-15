@@ -10,7 +10,7 @@
 extern const BIG_384_29 P;
 //TODO operations with P discard const (though it is not modified)
 
-// TODO Not very efficient. We should try to manage internally modules (e.g., not applying modulo until it is necessary because of underlying representation)
+// TODO Not the most efficient. We should try to manage internally modules (e.g., not applying modulo until it is necessary because of underlying representation)
 // TODO Check Field Point in miracl/core 
 
 Zp* zpFromInt (int a){
@@ -27,9 +27,28 @@ Zp* zpRandom(ranGen *rg){
     return r;
 }
 
+void zpRandomValue(ranGen *rg, Zp *r){
+    BIG_384_29_randomnum(r->z,P,rg->rg);
+}
+
 void zpAdd (Zp *a, Zp *b){
     // Have to be careful with this kind of call (add method supports "overwriting", but need to investigate whether the whole library is designed that way)
     BIG_384_29_modadd(a->z,a->z,b->z,P); 
+}
+
+void zpSub(Zp* a, Zp* b){
+    if(BIG_384_29_comp(a->z,b->z)<0){
+        BIG_384_29 aux;
+         // First ensure that LHS and RHS are reduce mod p
+        BIG_384_29_mod(a->z,P);
+        BIG_384_29_mod(b->z,P);
+         // Reverse the LHS and RHS to get the absolute value of the subtraction
+        BIG_384_29_sub(aux,b->z,a->z);
+         // Finally subtract the absolute value from the modulus (p) to end up with the corect result mod p
+        BIG_384_29_copy(a->z,P);
+        BIG_384_29_sub(a->z,a->z,aux);
+    }else
+        BIG_384_29_sub(a->z,a->z,b->z);
 }
 
 void zpMul (Zp *a, Zp *b){
@@ -37,8 +56,9 @@ void zpMul (Zp *a, Zp *b){
     BIG_384_29_modmul(a->z,a->z,b->z,P); 
 }
 
-//TODO RANDOM BIG_384_29_randomnum(BIG_384_29 x, BIG_384_29 n, csprng *r);
-
+void zpNeg(Zp* a){
+    BIG_384_29_modneg(a->z,a->z,P);
+}
 
 int zpEquals(Zp* a, Zp* b){
     return BIG_384_29_comp(a->z,b->z)==0;

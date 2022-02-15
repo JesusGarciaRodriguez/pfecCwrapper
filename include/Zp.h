@@ -27,6 +27,14 @@ Zp* zpFromInt(int a);
 Zp* zpRandom(ranGen *rg);
 
 /**
+ * @brief Change value of Zp to random value
+ * 
+ * @param rg Random Generator
+ * @param z Zp element, will be set to random value
+ */
+void zpRandomValue(ranGen *rg, Zp *r);
+
+/**
  * @brief Addition a+=b (mod p)
  * 
  * @param a First operand, will be modified to the resulting value
@@ -35,12 +43,28 @@ Zp* zpRandom(ranGen *rg);
 void zpAdd(Zp* a, Zp* b);
 
 /**
+ * @brief Addition a-=b (mod p)
+ * 
+ * @param a First operand, will be modified to the resulting value
+ * @param b Second operand, not modified
+ */
+void zpSub(Zp* a, Zp* b);
+
+/**
  * @brief Multiplication a*=b (mod p)
  * 
  * @param a First operand, will be modified to the resulting value
  * @param b Second operand, not modified
  */
 void zpMul(Zp* a, Zp* b);
+
+
+/**
+ * @brief Negate modulo p (-a) (mod p)
+ * 
+ * @param a First operand, will be modified to the resulting value
+ */
+void zpNeg(Zp* a);
 
 /**
  * @brief Checks a=b in Zp

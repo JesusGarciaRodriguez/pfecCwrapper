@@ -3,7 +3,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-
 G1* g1Generator(){
     G1 *r=malloc(sizeof(G1));
     r->p=malloc(sizeof(ECP_BLS12381));
@@ -29,6 +28,17 @@ void g1Sub (G1 *a, G1 *b){
 
 void g1Mul (G1 *a, Zp *b){
     ECP_BLS12381_mul(a->p,b->z); 
+}
+
+void g1InvMul(G1* a, Zp* b){
+    Zp aux;
+    BIG_384_29_copy(aux.z,b->z);
+    zpNeg(&aux);
+    ECP_BLS12381_mul(a->p,aux.z); 
+}
+
+int g1IsUnity(G1* a){
+    return ECP_BLS12381_isinf(a->p);
 }
 
 G1* g1Copy(G1* a){
