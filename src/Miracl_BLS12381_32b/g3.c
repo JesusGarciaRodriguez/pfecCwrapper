@@ -11,6 +11,15 @@ G3* g3One(){
     return r;
 }
 
+int g3ByteSize(){
+    //TODO Implement
+}
+
+void g3ToBytes(char *res, G3 *a){
+    //TODO Implement
+}
+
+
 void g3Mul(G3 *a, G3 *b){
     FP12_BLS12381_mul(a->z,b->z); 
 }

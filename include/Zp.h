@@ -11,6 +11,27 @@ typedef struct ZpImpl Zp;
 // TODO Complete: genrandom, inverse, neg, isUnity, genOne, pow...
 
 /**
+ * @brief Size of byte representation of BIG (when computing zpToBytes)
+ */
+int zpByteSize();
+
+/**
+ * @brief Represent Zp as byte array. Array is assumed to be big enough for copy
+ * 
+ * @param res Byte array where it will be copied
+ * @param a Zp element
+ */
+void zpToBytes(char *res, Zp *a);
+
+/**
+ * @brief Construct a new Zp element, hashing from bytes
+ * 
+ * @param bytes Bytes for hash
+ * @param nBytes Number of bytes
+ */
+Zp *hashToZp(char * bytes,int nBytes);
+
+/**
  * @brief Zp from integer. Has to be freed after usage
  * 
  * @param a Integer

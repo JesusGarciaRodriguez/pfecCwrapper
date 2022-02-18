@@ -17,6 +17,19 @@ typedef struct G1Impl G1;
 G1* g1Generator();
 
 /**
+ * @brief Size of byte representation of G1 element (when computing g1ToBytes)
+ */
+int g1ByteSize();
+
+/**
+ * @brief Represent G1 element as byte array. Array is assumed to be big enough for copy
+ * 
+ * @param res Byte array where it will be copied
+ * @param a G1 element
+ */
+void g1ToBytes(char *res, G1 *a);
+
+/**
  * @brief Generates a hashed G1 point from bytes. Has to be freed after usage
  * 
  * @param bytes Byte array 

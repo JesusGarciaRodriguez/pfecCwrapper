@@ -16,8 +16,22 @@ typedef struct G2Impl G2;
  */
 G2* g2Generator();
 
+
 /**
- * @brief Generates a hashed G" point from bytes. Has to be freed after usage
+ * @brief Size of byte representation of G2 element (when computing g1ToBytes)
+ */
+int g2ByteSize();
+
+/**
+ * @brief Represent G2 element as byte array. Array is assumed to be big enough for copy
+ * 
+ * @param res Byte array where it will be copied
+ * @param a G2 element
+ */
+void g2ToBytes(char *res, G2 *a);
+
+/**
+ * @brief Generates a hashed G2 point from bytes. Has to be freed after usage
  * 
  * @param bytes Byte array 
  * @param n Number of bytes

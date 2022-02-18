@@ -10,8 +10,29 @@
 extern const BIG_384_29 P;
 //TODO operations with P discard const (though it is not modified)
 
-// TODO Not the most efficient. We should try to manage internally modules (e.g., not applying modulo until it is necessary because of underlying representation)
+// TODO Not the most efficient. We could try to manage internally modules (e.g., not applying modulo until it is necessary because of underlying representation)
 // TODO Check Field Point in miracl/core 
+
+int zpByteSize(){
+    return MODBYTES_384_29;
+}
+
+void zpToBytes(char *res, Zp *a){
+    BIG_384_29_toBytes(res,a->z);
+}
+
+Zp *hashToZp(char * bytes,int nBytes){
+    Zp * r=malloc(sizeof(Zp));
+    hash384 h;
+    int hashSize=h.hlen;
+    HASH384_init(&h);
+    char hashed[hashSize];
+    for(int i=0;i<nBytes;i++)
+        HASH384_process(&h,bytes[i]);
+    HASH384_hash(&h,hashed);
+    BIG_384_29_fromBytesLen(r->z,hashed,hashSize);
+    return r;
+}
 
 Zp* zpFromInt (int a){
     Zp * r=malloc(sizeof(Zp));

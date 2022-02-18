@@ -16,6 +16,19 @@ typedef struct G3Impl G3;
 G3* g3One();
 
 /**
+ * @brief Size of byte representation of G3 element (when computing g1ToBytes)
+ */
+int g3ByteSize();
+
+/**
+ * @brief Represent G3 element as byte array. Array is assumed to be big enough for copy
+ * 
+ * @param res Byte array where it will be copied
+ * @param a G3 element
+ */
+void g3ToBytes(char *res, G3 *a);
+
+/**
  * @brief Multiplicative operation 
  * 
  * @param a First operand, will be modified to the resulting value

@@ -11,6 +11,14 @@ G2* g2Generator(){
     return r;
 }
 
+int g2ByteSize(){
+    //TODO Implement
+}
+
+void g2ToBytes(char *res, G2 *a){
+    //TODO Implement
+}
+
 G2* hashToG2(char *bytes, int n){
     octet o = {n, n, bytes};
     G2 *r=malloc(sizeof(G2));

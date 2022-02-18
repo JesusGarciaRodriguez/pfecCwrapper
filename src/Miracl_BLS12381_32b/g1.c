@@ -10,11 +10,19 @@ G1* g1Generator(){
     return r;
 }
 
+int g1ByteSize(){
+    //TODO Implement
+}
+
+void g1ToBytes(char *res, G1 *a){
+    //TODO Implement
+}
+
 G1* hashToG1(char *bytes, int n){
     octet o = {n, n, bytes};
     G1 *r=malloc(sizeof(G1));
     r->p=malloc(sizeof(ECP_BLS12381));
-    //ECP_BLS12381_mapit(r->p, &o); //TODO Seems to not be implemented yet. Check "standards" and our Java impl
+    //ECP_BLS12381_mapit(r->p, &o); //TODO Seems to not be implemented yet. Check "standards" and Java impl
     return r;
 } 
 
