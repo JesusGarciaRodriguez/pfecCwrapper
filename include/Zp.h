@@ -8,7 +8,6 @@
  */
 typedef struct ZpImpl Zp;
 
-// TODO Complete: genrandom, inverse, neg, isUnity, genOne, pow...
 
 /**
  * @brief Size of byte representation of BIG (when computing zpToBytes)

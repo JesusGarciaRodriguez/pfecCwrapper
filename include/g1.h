@@ -27,7 +27,7 @@ int g1ByteSize();
  * @param res Byte array where it will be copied
  * @param a G1 element
  */
-void g1ToBytes(char *res, G1 *a);
+void g1ToBytes(char *res, const G1 *a);
 
 /**
  * @brief Generates a hashed G1 point from bytes. Has to be freed after usage
@@ -36,7 +36,7 @@ void g1ToBytes(char *res, G1 *a);
  * @param n Number of bytes
  * @return 
  */
-G1* hashToG1(char *bytes, int n);
+G1* hashToG1(const char *bytes, int n);
 
 /**
  * @brief Addition within the curve a+b
@@ -44,7 +44,7 @@ G1* hashToG1(char *bytes, int n);
  * @param a First operand, will be modified to the resulting value
  * @param b Second operand, not modified
  */
-void g1Add(G1* a, G1* b);
+void g1Add(G1* a, const G1* b);
 
 /**
  * @brief Subtraction within the curve a-b
@@ -52,7 +52,7 @@ void g1Add(G1* a, G1* b);
  * @param a First operand, will be modified to the resulting value
  * @param b Second operand, not modified
  */
-void g1Sub(G1* a, G1* b);
+void g1Sub(G1* a, const G1* b);
 
 /**
  * @brief Multiplication [b]a
@@ -60,7 +60,7 @@ void g1Sub(G1* a, G1* b);
  * @param a EC point, will be modified to the resulting value
  * @param b Second operand, not modified
  */
-void g1Mul(G1* a, Zp* b);
+void g1Mul(G1* a, const Zp* b);
 
 /**
  * @brief Inverse multiplication [-b]a
@@ -68,7 +68,7 @@ void g1Mul(G1* a, Zp* b);
  * @param a EC point, will be modified to the resulting value
  * @param b Second operand, not modified
  */
-void g1InvMul(G1* a, Zp* b);
+void g1InvMul(G1* a, const Zp* b);
 
 /**
  * @brief Check if element is unity
@@ -76,14 +76,14 @@ void g1InvMul(G1* a, Zp* b);
  * @param a EC point
  * @return 1 if unity, 0 if not
  */
-int g1IsUnity(G1* a);
+int g1IsUnity(const G1* a);
 
 /**
  * @brief Copies G1 element. Result has to be freed after usage
  * 
  * @param a G1 element to be copied
  */
-G1* g1Copy(G1* a);
+G1* g1Copy(const G1* a);
 
 /**
  * @brief Overwrite a value to b (no new memory is reserved)
@@ -91,14 +91,14 @@ G1* g1Copy(G1* a);
  * @param a G1 element, after method a=b
  * @param b G1 element, not modified
  */
-void g1CopyValue(G1* a,G1* b);
+void g1CopyValue(G1* a, const G1* b);
 
 /**
  * @brief Output to stdout G1 (for testing)
  * 
  * @param e 
  */
-void g1Print(G1* e);
+void g1Print(const G1* e);
 
 
 /**

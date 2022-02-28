@@ -15,21 +15,24 @@ int g3ByteSize(){
     //TODO Implement
 }
 
-void g3ToBytes(char *res, G3 *a){
+void g3ToBytes(char *res, const G3 *a){
     //TODO Implement
 }
 
-
-void g3Mul(G3 *a, G3 *b){
+void g3Mul(G3* a, const G3* b){
     FP12_BLS12381_mul(a->z,b->z); 
 }
 
-void g3Exp (G3 *a, Zp *b){
+void g3Exp(G3* a, const Zp* b){
     // Miracl core's pow does not modify second operand
     FP12_BLS12381_pow(a->z,a->z,b->z); 
 }
 
-void g3Print(G3 *e){
+int g3equals(const G3* a, const G3* b){
+    FP12_BLS12381_equals(a->z,b->z);
+}
+
+void g3Print(const G3 *e){
     FP12_BLS12381_output(e->z);
 }
 

@@ -15,7 +15,7 @@ typedef struct ranGen ranGen;
  * @param n Number of bytes provided within the seed
  * @return ranGen* 
  */
-ranGen * rgInit(char *seed,int n);
+ranGen * rgInit(const char *seed,int n);
 
 /**
  * @brief Generate n random bytes from random generator

@@ -26,7 +26,7 @@ int g3ByteSize();
  * @param res Byte array where it will be copied
  * @param a G3 element
  */
-void g3ToBytes(char *res, G3 *a);
+void g3ToBytes(char *res, const G3 *a);
 
 /**
  * @brief Multiplicative operation 
@@ -34,7 +34,7 @@ void g3ToBytes(char *res, G3 *a);
  * @param a First operand, will be modified to the resulting value
  * @param b Second operand, not modified
  */
-void g3Mul(G3* a, G3* b);
+void g3Mul(G3* a, const G3* b);
 
 /**
  * @brief Exponentiation a^b
@@ -42,7 +42,7 @@ void g3Mul(G3* a, G3* b);
  * @param a EC point, will be modified to the resulting value
  * @param b Second operand, not modified
  */
-void g3Exp(G3* a, Zp* b);
+void g3Exp(G3* a, const Zp* b);
 
 /**	@brief Tests for equality of two G3 elements
  *
@@ -50,14 +50,14 @@ void g3Exp(G3* a, Zp* b);
 	@param b instance to be compared
 	@return 1 if a=b, else returns 0
  */
-int g3equals(G3* a, G3* b);
+int g3equals(const G3* a, const G3* b);
 
 /**
  * @brief Output to stdout G3 (for testing)
  * 
  * @param e 
  */
-void g3Print(G3* e);
+void g3Print(const G3* e);
 
 
 /**

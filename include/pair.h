@@ -12,7 +12,7 @@
  * @param a First operand (G1)
  * @param b Second operand (G2)
  */
-G3* pair(G1 *a, G2 *b);
+G3* pair(const G1 *a, const G2 *b);
 
 /**
  * @brief Multi-pairing operation result=PI(e(a_i,b_i)). Result is a generated G3 element that must be freed after use
@@ -22,7 +22,7 @@ G3* pair(G1 *a, G2 *b);
  * @param b Array of operands from G2
  * @param n Number of elements
  */
-G3* multipair(G1 *a[], G2 *b[], int n); //TODO Safe treatement of size?
+G3* multipair(const G1 *a[], const G2 *b[], int n); 
 
 
 #endif 

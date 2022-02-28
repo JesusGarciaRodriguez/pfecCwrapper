@@ -2,7 +2,7 @@
 #include "types.h"
 
 
-ranGen * rgInit(char *seed,int n){
+ranGen * rgInit(const char *seed,int n){
     ranGen * res=malloc(sizeof(ranGen));
     res->rg=malloc(sizeof(csprng));
     RAND_seed(res->rg,n,seed);
