@@ -40,6 +40,13 @@ void g2ToBytes(char *res, const G2 *a);
 G2* hashToG2(const char *bytes, int n);
 
 /**
+ * @brief Generates a G2 element from bytes (previously serialized). Has to be freed after usage
+ * 
+ * @param res Byte array of serialized element (assumed to be the correct length, i.e. g2ByteSyze())
+ */
+G2 * g2FromBytes(const char *bytes);
+
+/**
  * @brief Addition within the curve a+b
  * 
  * @param a First operand, will be modified to the resulting value

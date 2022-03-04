@@ -39,6 +39,13 @@ void g1ToBytes(char *res, const G1 *a);
 G1* hashToG1(const char *bytes, int n);
 
 /**
+ * @brief Generates a G1 element from bytes (previously serialized). Has to be freed after usage
+ * 
+ * @param res Byte array of serialized element (assumed to be the correct length, i.e. g1ByteSyze())
+ */
+G1 * g1FromBytes(const char *bytes);
+
+/**
  * @brief Addition within the curve a+b
  * 
  * @param a First operand, will be modified to the resulting value

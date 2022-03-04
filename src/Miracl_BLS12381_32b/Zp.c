@@ -66,7 +66,7 @@ void zpSub(Zp* a, Zp* b){
          // Reverse the LHS and RHS to get the absolute value of the subtraction
         BIG_384_29_sub(aux,b->z,a->z);
          // Finally subtract the absolute value from the modulus (p) to end up with the corect result mod p
-        BIG_384_29_copy(a->z,P);
+        BIG_384_29_rcopy(a->z,P);
         BIG_384_29_sub(a->z,a->z,aux);
     }else
         BIG_384_29_sub(a->z,a->z,b->z);
@@ -87,12 +87,12 @@ int zpEquals(Zp* a, Zp* b){
 
 Zp* zpCopy(Zp* a){
     Zp * r=malloc(sizeof(Zp));
-    BIG_384_29_copy(r->z,a->z);
+    BIG_384_29_rcopy(r->z,a->z);
     return r;
 }
 
 void zpCopyValue(Zp* a,Zp* b){
-    BIG_384_29_copy(a->z,b->z);
+    BIG_384_29_rcopy(a->z,b->z);
 }
 
 void zpPrint(Zp *e){
