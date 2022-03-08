@@ -20,7 +20,7 @@ int zpByteSize();
  * @param res Byte array where it will be copied
  * @param a Zp element
  */
-void zpToBytes(char *res, Zp *a);
+void zpToBytes(char *res, const Zp *a);
 
 /**
  * @brief Construct a new Zp element, hashing from bytes
@@ -28,7 +28,7 @@ void zpToBytes(char *res, Zp *a);
  * @param bytes Bytes for hash
  * @param nBytes Number of bytes
  */
-Zp *hashToZp(char * bytes,int nBytes);
+Zp *hashToZp(const char * bytes,int nBytes);
 
 /**
  * @brief Zp from integer. Has to be freed after usage
@@ -60,7 +60,7 @@ void zpRandomValue(ranGen *rg, Zp *r);
  * @param a First operand, will be modified to the resulting value
  * @param b Second operand, not modified
  */
-void zpAdd(Zp* a, Zp* b);
+void zpAdd(Zp* a, const Zp* b);
 
 /**
  * @brief Addition a-=b (mod p)
@@ -68,7 +68,7 @@ void zpAdd(Zp* a, Zp* b);
  * @param a First operand, will be modified to the resulting value
  * @param b Second operand, not modified
  */
-void zpSub(Zp* a, Zp* b);
+void zpSub(Zp* a, const Zp* b);
 
 /**
  * @brief Multiplication a*=b (mod p)
@@ -76,7 +76,7 @@ void zpSub(Zp* a, Zp* b);
  * @param a First operand, will be modified to the resulting value
  * @param b Second operand, not modified
  */
-void zpMul(Zp* a, Zp* b);
+void zpMul(Zp* a, const Zp* b);
 
 
 /**
@@ -93,14 +93,14 @@ void zpNeg(Zp* a);
  * @param b Second element
  * @returns 1 if equal 0 if not
  */
-int zpEquals(Zp* a, Zp* b);
+int zpEquals(const Zp* a, const Zp* b);
 
 /**
  * @brief Copies Zp element. Result has to be freed after usage
  * 
  * @param a Zp element to be copied
  */
-Zp* zpCopy(Zp* a);
+Zp* zpCopy(const Zp* a);
 
 
 /**
@@ -109,14 +109,14 @@ Zp* zpCopy(Zp* a);
  * @param a Zp element, after method a=b
  * @param b Zp element, not modified
  */
-void zpCopyValue(Zp* a,Zp* b);
+void zpCopyValue(Zp* a, const Zp* b);
 
 /**
  * @brief Output to stdout Zp (for testing)
  * 
  * @param e 
  */
-void zpPrint(Zp* e);
+void zpPrint(const Zp* e);
 
 
 /**

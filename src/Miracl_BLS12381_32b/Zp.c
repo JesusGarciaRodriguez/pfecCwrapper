@@ -17,11 +17,11 @@ int zpByteSize(){
     return MODBYTES_384_29;
 }
 
-void zpToBytes(char *res, Zp *a){
+void zpToBytes(char *res, const Zp *a){
     BIG_384_29_toBytes(res,a->z);
 }
 
-Zp *hashToZp(char * bytes,int nBytes){
+Zp *hashToZp(const char * bytes,int nBytes){
     Zp * r=malloc(sizeof(Zp));
     hash384 h;
     int hashSize=h.hlen;
@@ -52,12 +52,12 @@ void zpRandomValue(ranGen *rg, Zp *r){
     BIG_384_29_randomnum(r->z,P,rg->rg);
 }
 
-void zpAdd (Zp *a, Zp *b){
+void zpAdd (Zp *a, const Zp *b){
     // Have to be careful with this kind of call (add method supports "overwriting", but need to investigate whether the whole library is designed that way)
     BIG_384_29_modadd(a->z,a->z,b->z,P); 
 }
 
-void zpSub(Zp* a, Zp* b){
+void zpSub(Zp* a, const Zp* b){
     if(BIG_384_29_comp(a->z,b->z)<0){
         BIG_384_29 aux;
          // First ensure that LHS and RHS are reduce mod p
@@ -72,7 +72,7 @@ void zpSub(Zp* a, Zp* b){
         BIG_384_29_sub(a->z,a->z,b->z);
 }
 
-void zpMul (Zp *a, Zp *b){
+void zpMul (Zp *a, const Zp *b){
     // Have to be careful with this kind of call (mul method supports "overwriting", but need to investigate whether others are designed that way)
     BIG_384_29_modmul(a->z,a->z,b->z,P); 
 }
@@ -81,21 +81,21 @@ void zpNeg(Zp* a){
     BIG_384_29_modneg(a->z,a->z,P);
 }
 
-int zpEquals(Zp* a, Zp* b){
+int zpEquals(const Zp* a, const Zp* b){
     return BIG_384_29_comp(a->z,b->z)==0;
 }
 
-Zp* zpCopy(Zp* a){
+Zp* zpCopy(const Zp* a){
     Zp * r=malloc(sizeof(Zp));
     BIG_384_29_rcopy(r->z,a->z);
     return r;
 }
 
-void zpCopyValue(Zp* a,Zp* b){
+void zpCopyValue(Zp* a, const Zp* b){
     BIG_384_29_rcopy(a->z,b->z);
 }
 
-void zpPrint(Zp *e){
+void zpPrint(const Zp *e){
     BIG_384_29_output(e->z);
 }
 

@@ -39,7 +39,7 @@ static void hash_to_field_BLS12381(int hash,int hlen,FP_BLS12381 *u,octet *DST,o
     }
 }
 
-static int htp_BLS12381(char *mess, int n, ECP_BLS12381 *P)
+static int htp_BLS12381(const char *mess, int n, ECP_BLS12381 *P)
 {
     int res=0;
     BIG_384_29 r;
@@ -90,7 +90,7 @@ G1 * g1FromBytes(const char *bytes){
     G1 *r=malloc(sizeof(G1));
     r->p=malloc(sizeof(ECP_BLS12381));
     octet o={0,2*MODBYTES_384_29+1,bytes};
-    ECP_BLS12381_fromOctet(r->p,bytes);
+    ECP_BLS12381_fromOctet(r->p,&o);
     return r;
 }
 

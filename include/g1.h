@@ -109,7 +109,7 @@ void g1Print(const G1* e);
 
 
 /**
- * @brief Destroy Zp element, freeing memory (from malloc etc.) as needed. Depending on internal structure might be equivalent to free(e)
+ * @brief Destroy G1 element, freeing memory (from malloc etc.) as needed. Depending on internal structure might be equivalent to free(e)
  * 
  * @param e 
  */

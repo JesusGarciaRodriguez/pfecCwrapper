@@ -41,7 +41,7 @@ static void hash_to_field_BLS12381_G2(int hash,int hlen,FP2_BLS12381 *u,octet *D
     }
 }
 
-static int htp_BLS12381_G2(char *mess, int n, ECP2_BLS12381 *P)
+static int htp_BLS12381_G2(const char *mess, int n, ECP2_BLS12381 *P)
 {
  
     int res=0;
@@ -54,7 +54,6 @@ static int htp_BLS12381_G2(char *mess, int n, ECP2_BLS12381 *P)
     octet DST = {0,sizeof(dst),dst};
 
     BIG_384_29_rcopy(r, CURVE_Order_BLS12381);
-    printf("Random oracle - message= %s\n",mess);
     OCT_jbytes(&MSG,mess,n);
     OCT_jstring(&DST,(char *)"QUUX-V01-CS02-with-BLS12381G2_XMD:SHA-256_SSWU_RO_");
     hash_to_field_BLS12381_G2(MC_SHA2,HASH_TYPE_BLS12381,u,&DST,&MSG,2);
@@ -98,7 +97,7 @@ G2 * g2FromBytes(const char *bytes){
     G2 *r=malloc(sizeof(G2));
     r->p=malloc(sizeof(ECP2_BLS12381));
     octet o={0,4*MODBYTES_384_29+1,bytes};
-    ECP_BLS12381_fromOctet(r->p,bytes);
+    ECP2_BLS12381_fromOctet(r->p,&o);
     return r;
 }
 

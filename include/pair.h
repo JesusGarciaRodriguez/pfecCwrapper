@@ -24,5 +24,17 @@ G3* pair(const G1 *a, const G2 *b);
  */
 G3* multipair(const G1 *a[], const G2 *b[], int n); 
 
+/**
+ * @brief Double pairing operation result=e(a1,b1)·e(a2,b2). Result is a generated G3 element that must be freed after use
+ *  
+ * 
+ * @param a1 First G1 operand
+ * @param a2 Second G1 operand
+ * @param b1 First G2 operand
+ * @param b2 Second G2 operand
+ * @param n Number of elements
+ */
+G3* doublepair(const G1 *a1,const G1* a2, const G2 *b1,const G2 *b2);
+
 
 #endif 
