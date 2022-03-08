@@ -2,6 +2,7 @@
 #include "types.h"
 
 
+
 ranGen * rgInit(const char *seed,int n){
     ranGen * res=malloc(sizeof(ranGen));
     res->rg=malloc(sizeof(csprng));

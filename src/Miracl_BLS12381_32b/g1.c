@@ -2,6 +2,66 @@
 #include "types.h"
 #include <stdio.h>
 #include <stdlib.h>
+#define CEIL(a,b) (((a)-1)/(b)+1)
+
+// Methods for hashing from AMCL, following https://datatracker.ietf.org/doc/draft-irtf-cfrg-hash-to-curve/, until they are fully integrated/standardized
+/*
+1. u = hash_to_field(msg, 2)
+2. Q0 = map_to_curve(u[0])
+3. Q1 = map_to_curve(u[1])
+4. R = Q0 + Q1              # Point addition
+5. P = clear_cofactor(R)
+6. return P
+*/
+
+
+/* https://datatracker.ietf.org/doc/draft-irtf-cfrg-hash-to-curve/ */
+static void hash_to_field_BLS12381(int hash,int hlen,FP_BLS12381 *u,octet *DST,octet *M, int ctr)
+{
+    int i,j,L,k,m;
+    BIG_384_29 q,w,r;
+    DBIG_384_29 dx;
+    char okm[512],fd[256];
+    octet OKM = {0,sizeof(okm),okm};
+    BIG_384_29_rcopy(q, Modulus_BLS12381);
+    k=BIG_384_29_nbits(q);
+    BIG_384_29_rcopy(r, CURVE_Order_BLS12381);
+    m=BIG_384_29_nbits(r);
+    L=CEIL(k+CEIL(m,2),8);
+    XMD_Expand(hash,hlen,&OKM,L*ctr,DST,M);
+    for (i=0;i<ctr;i++)
+    {
+        for (j=0;j<L;j++)
+            fd[j]=OKM.val[i*L+j];
+        BIG_384_29_dfromBytesLen(dx,fd,L);
+        BIG_384_29_dmod(w,dx,q);
+        FP_BLS12381_nres(&u[i],w);
+    }
+}
+
+static int htp_BLS12381(char *mess, int n, ECP_BLS12381 *P)
+{
+    int res=0;
+    BIG_384_29 r;
+    FP_BLS12381 u[2];
+    ECP_BLS12381 P1;
+    char dst[100];
+    char msg[2000];
+    octet MSG = {0,sizeof(msg),msg};
+    octet DST = {0,sizeof(dst),dst};
+    BIG_384_29_rcopy(r, CURVE_Order_BLS12381);
+    OCT_jbytes(&MSG,mess,n);
+    OCT_jstring(&DST,(char *)"QUUX-V01-CS02-with-BLS12381G1_XMD:SHA-256_SSWU_RO_");
+    hash_to_field_BLS12381(MC_SHA2,HASH_TYPE_BLS12381,u,&DST,&MSG,2);
+    ECP_BLS12381_map2point(P,&u[0]);
+    ECP_BLS12381_map2point(&P1,&u[1]);
+    ECP_BLS12381_add(P,&P1);
+    ECP_BLS12381_cfp(P);
+    ECP_BLS12381_affine(P);
+    return res;
+}
+
+//Header methods
 
 G1* g1Generator(){
     G1 *r=malloc(sizeof(G1));
@@ -60,12 +120,12 @@ int g1IsUnity(const G1* a){
 G1* g1Copy(const G1* a){
     G1 * res=malloc(sizeof(G1));
     res->p=malloc(sizeof(ECP_BLS12381));
-    ECP_BLS12381_rcopy(res->p,a->p);
+    ECP_BLS12381_copy(res->p,a->p);
     return res;
 }
 
 void g1CopyValue(G1* a, const G1* b){
-    ECP_BLS12381_rcopy(a->p,b->p);
+    ECP_BLS12381_copy(a->p,b->p);
 }
 
 void g1Print(const G1* e){
@@ -77,59 +137,3 @@ void g1Free(G1* e){
     free(e);
 }
 
-// Methods for hashing from AMCL, following https://datatracker.ietf.org/doc/draft-irtf-cfrg-hash-to-curve/, until they are fully integrated/standardized
-/*
-1. u = hash_to_field(msg, 2)
-2. Q0 = map_to_curve(u[0])
-3. Q1 = map_to_curve(u[1])
-4. R = Q0 + Q1              # Point addition
-5. P = clear_cofactor(R)
-6. return P
-*/
-
-
-/* https://datatracker.ietf.org/doc/draft-irtf-cfrg-hash-to-curve/ */
-static void hash_to_field_BLS12381(int hash,int hlen,FP_BLS12381 *u,octet *DST,octet *M, int ctr)
-{
-    int i,j,L,k,m;
-    BIG_384_29 q,w,r;
-    DBIG_384_29 dx;
-    char okm[512],fd[256];
-    octet OKM = {0,sizeof(okm),okm};
-    BIG_384_29_rcopy(q, Modulus_BLS12381);
-    k=BIG_384_29_nbits(q);
-    BIG_384_29_rcopy(r, CURVE_Order_BLS12381);
-    m=BIG_384_29_nbits(r);
-    L=CEIL(k+CEIL(m,2),8);
-    XMD_Expand(hash,hlen,&OKM,L*ctr,DST,M);
-    for (i=0;i<ctr;i++)
-    {
-        for (j=0;j<L;j++)
-            fd[j]=OKM.val[i*L+j];
-        BIG_384_29_dfromBytesLen(dx,fd,L);
-        BIG_384_29_dmod(w,dx,q);
-        FP_BLS12381_nres(&u[i],w);
-    }
-}
-
-static int htp_BLS12381(char *mess, int n, ECP_BLS12381 *P)
-{
-    int res=0;
-    BIG_384_29 r;
-    FP_BLS12381 u[2];
-    ECP_BLS12381 P1;
-    char dst[100];
-    char msg[2000];
-    octet MSG = {0,sizeof(msg),msg};
-    octet DST = {0,sizeof(dst),dst};
-    BIG_384_29_rcopy(r, CURVE_Order_BLS12381);
-    OCT_jbytes(&MSG,mess,n);
-    OCT_jstring(&DST,(char *)"QUUX-V01-CS02-with-BLS12381G1_XMD:SHA-256_SSWU_RO_");
-    hash_to_field_BLS12381(MC_SHA2,HASH_TYPE_BLS12381,u,&DST,&MSG,2);
-    ECP_BLS12381_map2point(P,&u[0]);
-    ECP_BLS12381_map2point(&P1,&u[1]);
-    ECP_BLS12381_add(P,&P1);
-    ECP_BLS12381_cfp(P);
-    ECP_BLS12381_affine(P);
-    return res;
-}

@@ -2,82 +2,7 @@
 #include "types.h"
 #include <stdio.h>
 #include <stdlib.h>
-
-
-G2* g2Generator(){
-    G2 *r=malloc(sizeof(G2));
-    r->p=malloc(sizeof(ECP2_BLS12381));
-    ECP2_BLS12381_generator(r->p);
-    return r;
-}
-
-int g2ByteSize(){
-    return 4*MODBYTES_384_29+1; //0x04|x|y with x,y in FP2 serialized as a|b from FP
-}
-
-void g2ToBytes(char *res, const G2 *a){
-    octet o={0,4*MODBYTES_384_29+1,res};
-    ECP2_BLS12381_toOctet(&o,a->p,false);
-}
-
-G2* hashToG2(const char *bytes, int n){
-    G2 *r=malloc(sizeof(G2));
-    r->p=malloc(sizeof(ECP2_BLS12381));
-    htp_BLS12381_G2(bytes,n,r->p);
-    return r;
-}
-
-G2 * g2FromBytes(const char *bytes){
-    G2 *r=malloc(sizeof(G2));
-    r->p=malloc(sizeof(ECP2_BLS12381));
-    octet o={0,4*MODBYTES_384_29+1,bytes};
-    ECP_BLS12381_fromOctet(r->p,bytes);
-    return r;
-}
-
-void g2Add(G2* a, const G2* b){
-    ECP2_BLS12381_add(a->p,b->p); 
-}
-
-void g2Sub(G2* a, const G2* b){
-    ECP2_BLS12381_sub(a->p,b->p); 
-}
-
-void g2Mul(G2* a, const Zp* b){
-    ECP2_BLS12381_mul(a->p,b->z); 
-}
-
-void g2InvMul(G2* a, const Zp* b){
-    Zp aux;
-    BIG_384_29_rcopy(aux.z,b->z);
-    zpNeg(&aux);
-    ECP2_BLS12381_mul(a->p,aux.z); 
-}
-
-int g2IsUnity(const G2* a){
-    return ECP2_BLS12381_isinf(a->p);
-}
-
-G2* g2Copy(const G2* a){
-    G2 * res=malloc(sizeof(G2));
-    res->p=malloc(sizeof(ECP2_BLS12381));
-    ECP2_BLS12381_rcopy(res->p,a->p);
-    return res;
-}
-
-void g2CopyValue(G2* a, const G2* b){
-    ECP2_BLS12381_rcopy(a->p,b->p);
-}
-
-void g2Print(const G2* e){
-    ECP2_BLS12381_outputxyz(e->p);
-}
-
-void g2Free(G2* e){
-    free(e->p);
-    free(e);
-}
-
+#define CEIL(a,b) (((a)-1)/(b)+1)
 
 // Methods for hashing from AMCL, following https://datatracker.ietf.org/doc/draft-irtf-cfrg-hash-to-curve/, until they are fully integrated/standardized
 /*
@@ -141,4 +66,81 @@ static int htp_BLS12381_G2(char *mess, int n, ECP2_BLS12381 *P)
     ECP2_BLS12381_mul(P,r);
 
     return res;
+}
+
+//Header methods
+
+
+G2* g2Generator(){
+    G2 *r=malloc(sizeof(G2));
+    r->p=malloc(sizeof(ECP2_BLS12381));
+    ECP2_BLS12381_generator(r->p);
+    return r;
+}
+
+int g2ByteSize(){
+    return 4*MODBYTES_384_29+1; //0x04|x|y with x,y in FP2 serialized as a|b from FP
+}
+
+void g2ToBytes(char *res, const G2 *a){
+    octet o={0,4*MODBYTES_384_29+1,res};
+    ECP2_BLS12381_toOctet(&o,a->p,false);
+}
+
+G2* hashToG2(const char *bytes, int n){
+    G2 *r=malloc(sizeof(G2));
+    r->p=malloc(sizeof(ECP2_BLS12381));
+    htp_BLS12381_G2(bytes,n,r->p);
+    return r;
+}
+
+G2 * g2FromBytes(const char *bytes){
+    G2 *r=malloc(sizeof(G2));
+    r->p=malloc(sizeof(ECP2_BLS12381));
+    octet o={0,4*MODBYTES_384_29+1,bytes};
+    ECP_BLS12381_fromOctet(r->p,bytes);
+    return r;
+}
+
+void g2Add(G2* a, const G2* b){
+    ECP2_BLS12381_add(a->p,b->p); 
+}
+
+void g2Sub(G2* a, const G2* b){
+    ECP2_BLS12381_sub(a->p,b->p); 
+}
+
+void g2Mul(G2* a, const Zp* b){
+    ECP2_BLS12381_mul(a->p,b->z); 
+}
+
+void g2InvMul(G2* a, const Zp* b){
+    Zp aux;
+    BIG_384_29_rcopy(aux.z,b->z);
+    zpNeg(&aux);
+    ECP2_BLS12381_mul(a->p,aux.z); 
+}
+
+int g2IsUnity(const G2* a){
+    return ECP2_BLS12381_isinf(a->p);
+}
+
+G2* g2Copy(const G2* a){
+    G2 * res=malloc(sizeof(G2));
+    res->p=malloc(sizeof(ECP2_BLS12381));
+    ECP2_BLS12381_copy(res->p,a->p);
+    return res;
+}
+
+void g2CopyValue(G2* a, const G2* b){
+    ECP2_BLS12381_copy(a->p,b->p);
+}
+
+void g2Print(const G2* e){
+    ECP2_BLS12381_outputxyz(e->p);
+}
+
+void g2Free(G2* e){
+    free(e->p);
+    free(e);
 }
