@@ -12,11 +12,12 @@ G3* g3One(){
 }
 
 int g3ByteSize(){
-    //TODO Implement
+    return 12*MODBYTES_384_29;
 }
 
 void g3ToBytes(char *res, const G3 *a){
-    //TODO Implement
+    octet o={0,12*MODBYTES_384_29,res};
+    FP12_BLS12381_toOctet(&o,a->z);
 }
 
 void g3Mul(G3* a, const G3* b){

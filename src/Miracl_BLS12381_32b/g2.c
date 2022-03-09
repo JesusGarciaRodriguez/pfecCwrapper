@@ -62,8 +62,6 @@ static int htp_BLS12381_G2(const char *mess, int n, ECP2_BLS12381 *P)
     ECP2_BLS12381_add(P,&P1);
     ECP2_BLS12381_cfp(P);
     ECP2_BLS12381_affine(P);
-    ECP2_BLS12381_mul(P,r);
-
     return res;
 }
 

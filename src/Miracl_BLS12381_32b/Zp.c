@@ -24,8 +24,8 @@ void zpToBytes(char *res, const Zp *a){
 Zp *hashToZp(const char * bytes,int nBytes){
     Zp * r=malloc(sizeof(Zp));
     hash384 h;
-    int hashSize=h.hlen;
     HASH384_init(&h);
+    int hashSize=h.hlen;
     char hashed[hashSize];
     for(int i=0;i<nBytes;i++)
         HASH384_process(&h,bytes[i]);

@@ -23,7 +23,7 @@ int zpByteSize();
 void zpToBytes(char *res, const Zp *a);
 
 /**
- * @brief Construct a new Zp element, hashing from bytes
+ * @brief Construct a new Zp element, hashing from bytes. Has to be freed after usage
  * 
  * @param bytes Bytes for hash
  * @param nBytes Number of bytes
