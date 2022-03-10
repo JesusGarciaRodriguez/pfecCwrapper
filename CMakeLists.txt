@@ -55,9 +55,17 @@ target_link_libraries(example_test
 enable_testing()
 add_subdirectory("${TEST_PATH_WRAPPER}/cmocka")
 
-add_cmocka_test(testWithCmocka 
+add_cmocka_test(cmockaTestZp 
                 SOURCES "${TEST_PATH_WRAPPER}/testZp.c" 
                 LINK_LIBRARIES ${M_BLS381_32} cmocka)
+
+add_cmocka_test(cmockaTestG1 
+                SOURCES "${TEST_PATH_WRAPPER}/testG1.c" 
+                LINK_LIBRARIES ${M_BLS381_32} cmocka) 
+add_cmocka_test(cmockaTestG2 
+                SOURCES "${TEST_PATH_WRAPPER}/testG2.c" 
+                LINK_LIBRARIES ${M_BLS381_32} cmocka) 
+                
 
 # Modifying output folders for libs/binaries
 set_target_properties(${M_BLS381_32} example_test

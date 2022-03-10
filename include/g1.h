@@ -10,11 +10,18 @@ typedef struct G1Impl G1;
 
 
 /**
- * @brief Generates a copy of the group generator. Can be safely modified . Has to be freed after usage
+ * @brief Generates a copy of the group generator. Can be safely modified. Has to be freed after usage
  * 
  * @return 
  */
 G1* g1Generator();
+
+/**
+ * @brief Generates a copy of group identity (addition operation). Can be safely modified. Has to be freed after usage
+ * 
+ * @return 
+ */
+G1* g1Identity();
 
 /**
  * @brief Size of byte representation of G1 element (when computing g1ToBytes)
@@ -78,12 +85,21 @@ void g1Mul(G1* a, const Zp* b);
 void g1InvMul(G1* a, const Zp* b);
 
 /**
- * @brief Check if element is unity
+ * @brief Check if element is identity
  * 
  * @param a EC point
- * @return 1 if unity, 0 if not
+ * @return 1 if identity, 0 if not
  */
-int g1IsUnity(const G1* a);
+int g1IsIdentity(const G1* a);
+
+/**
+ * @brief Checks a=b in G1
+ * 
+ * @param a First element
+ * @param b Second element
+ * @returns 1 if equal 0 if not
+ */
+int g1Equals(const G1* a, const G1* b);
 
 /**
  * @brief Copies G1 element. Result has to be freed after usage

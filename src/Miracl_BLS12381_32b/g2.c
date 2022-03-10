@@ -75,6 +75,13 @@ G2* g2Generator(){
     return r;
 }
 
+G2* g2Identity(){
+    G2 *r=malloc(sizeof(G2));
+    r->p=malloc(sizeof(ECP2_BLS12381));
+    ECP2_BLS12381_inf(r->p);
+    return r;
+}
+
 int g2ByteSize(){
     return 4*MODBYTES_384_29+1; //0x04|x|y with x,y in FP2 serialized as a|b from FP
 }
@@ -118,8 +125,12 @@ void g2InvMul(G2* a, const Zp* b){
     ECP2_BLS12381_mul(a->p,aux.z); 
 }
 
-int g2IsUnity(const G2* a){
+int g2IsIdentity(const G2* a){
     return ECP2_BLS12381_isinf(a->p);
+}
+
+int g2Equals(const G2* a, const G2* b){
+    return ECP2_BLS12381_equals(a->p,b->p);
 }
 
 G2* g2Copy(const G2* a){

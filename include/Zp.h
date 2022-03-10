@@ -23,6 +23,13 @@ int zpByteSize();
 void zpToBytes(char *res, const Zp *a);
 
 /**
+ * @brief Generates a Zp element from bytes (previously serialized). Has to be freed after usage
+ * 
+ * @param res Byte array of serialized element (assumed to be the correct length, i.e. zpByteSyze())
+ */
+Zp * zpFromBytes(const char *bytes);
+
+/**
  * @brief Construct a new Zp element, hashing from bytes. Has to be freed after usage
  * 
  * @param bytes Bytes for hash

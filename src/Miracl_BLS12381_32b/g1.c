@@ -70,6 +70,13 @@ G1* g1Generator(){
     return r;
 }
 
+G1* g1Identity(){
+    G1 *r=malloc(sizeof(G1));
+    r->p=malloc(sizeof(ECP_BLS12381));
+    ECP_BLS12381_inf(r->p);
+    return r;
+}
+
 int g1ByteSize(){
     return 2*MODBYTES_384_29+1; //0x04|x|y TODO, Check compressed serializations for possible usage
 }
@@ -113,9 +120,14 @@ void g1InvMul(G1* a, const Zp* b){
     ECP_BLS12381_mul(a->p,aux.z); 
 }
 
-int g1IsUnity(const G1* a){
+int g1IsIdentity(const G1* a){
     return ECP_BLS12381_isinf(a->p);
 }
+
+int g1Equals(const G1* a, const G1* b){
+    return ECP_BLS12381_equals(a->p,b->p);
+}
+
 
 G1* g1Copy(const G1* a){
     G1 * res=malloc(sizeof(G1));

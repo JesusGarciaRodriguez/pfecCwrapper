@@ -18,6 +18,12 @@ void zpToBytes(char *res, const Zp *a){
     BIG_384_29_toBytes(res,a->z);
 }
 
+Zp * zpFromBytes(const char *bytes){
+    Zp * r=malloc(sizeof(Zp));
+    BIG_384_29_fromBytes(r->z,bytes);
+    return r;
+}
+
 Zp *hashToZp(const char * bytes,int nBytes){
     Zp * r=malloc(sizeof(Zp));
     hash384 h;

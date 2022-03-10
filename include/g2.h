@@ -18,6 +18,13 @@ G2* g2Generator();
 
 
 /**
+ * @brief Generates a copy of group identity (addition operation). Can be safely modified. Has to be freed after usage
+ * 
+ * @return 
+ */
+G2* g2Identity();
+
+/**
  * @brief Size of byte representation of G2 element (when computing g1ToBytes)
  */
 int g2ByteSize();
@@ -79,13 +86,21 @@ void g2Mul(G2* a, const Zp* b);
 void g2InvMul(G2* a, const Zp* b);
 
 /**
- * @brief Check if element is unity
+ * @brief Check if element is identity
  * 
  * @param a EC point
- * @return 1 if unity, 0 if not
+ * @return 1 if identity, 0 if not
  */
-int g2IsUnity(const G2* a);
+int g2IsIdentity(const G2* a);
 
+/**
+ * @brief Checks a=b in G2
+ * 
+ * @param a First element
+ * @param b Second element
+ * @returns 1 if equal 0 if not
+ */
+int g2Equals(const G2* a, const G2* b);
 
 /**
  * @brief Copies G2 element. Result has to be freed after usage
