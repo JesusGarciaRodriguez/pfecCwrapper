@@ -56,7 +56,7 @@ enable_testing()
 add_subdirectory("${TEST_PATH_WRAPPER}/cmocka")
 
 add_cmocka_test(testWithCmocka 
-                SOURCES "${TEST_PATH_WRAPPER}/main.c" 
+                SOURCES "${TEST_PATH_WRAPPER}/testZp.c" 
                 LINK_LIBRARIES ${M_BLS381_32} cmocka)
 
 # Modifying output folders for libs/binaries

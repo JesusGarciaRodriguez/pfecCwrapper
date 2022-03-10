@@ -3,15 +3,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#define P Modulus_BLS12381
-//CURVE_Order_BLS12381
-//Modulus_BLS12381
+#define P CURVE_Order_BLS12381
 
 extern const BIG_384_29 P;
-//TODO operations with P discard const (though it is not modified)
+//TODO operations with P discard const (though it is not modified). Happens with other qualifiers too
 
-// TODO Not the most efficient. We could try to manage internally modules (e.g., not applying modulo until it is necessary because of underlying representation)
-// TODO Check Field Point in miracl/core 
+// TODO Not the most efficient. We could try to manage internally modules (e.g., not applying modulo until it is necessary because of underlying representation, slothfull/lazy reduction)
 
 int zpByteSize(){
     return MODBYTES_384_29;
@@ -82,7 +79,14 @@ void zpNeg(Zp* a){
 }
 
 int zpEquals(const Zp* a, const Zp* b){
+    BIG_384_29_mod(a->z,P);
+    BIG_384_29_mod(b->z,P);
     return BIG_384_29_comp(a->z,b->z)==0;
+}
+
+int zpIsZero(const Zp* a){
+    BIG_384_29_mod(a->z,P);
+    return BIG_384_29_iszilch(a->z);
 }
 
 Zp* zpCopy(const Zp* a){

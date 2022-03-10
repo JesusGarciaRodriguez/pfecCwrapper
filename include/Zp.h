@@ -96,6 +96,13 @@ void zpNeg(Zp* a);
 int zpEquals(const Zp* a, const Zp* b);
 
 /**
+ * @brief Checks a=0 in Zp
+ * 
+ * @returns 1 if zero, 0 if not
+ */
+int zpIsZero(const Zp* a);
+
+/**
  * @brief Copies Zp element. Result has to be freed after usage
  * 
  * @param a Zp element to be copied
