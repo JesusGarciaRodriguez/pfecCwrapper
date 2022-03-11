@@ -7,10 +7,9 @@ G3* pair(const G1 *a,const G2 *b){
     G3* result=malloc(sizeof(G3));
     result->z=malloc(sizeof(FP12_BLS12381));
     PAIR_BLS12381_ate(result->z,b->p,a->p);
+    PAIR_BLS12381_fexp(result->z);
     return result;
 }
-
-//PAIR_ZZZ_double_ate(&v,&G,&D,&PK,&HM);
 
 G3* multipair(const G1 *a[], const G2 *b[], int n){
     //Error handling: Check array sizes

@@ -30,7 +30,7 @@ void g3Exp(G3* a, const Zp* b){
 }
 
 int g3equals(const G3* a, const G3* b){
-    FP12_BLS12381_equals(a->z,b->z);
+    return FP12_BLS12381_equals(a->z,b->z);
 }
 
 void g3Print(const G3 *e){
