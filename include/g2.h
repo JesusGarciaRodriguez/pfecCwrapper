@@ -1,3 +1,13 @@
+/**
+ * @file g2.h
+ * @author Jesús García Rodríguez
+ * @brief File with method definitions for the (EC) group 2 on a cryptographic pairing
+ *
+ * This file defines the type and methods for manipulating elements form the second group (additive notation) of a
+ * cryptographic pairing, including generators, serialization, addition, multiplication...
+ * 
+ * @see https://github.com/JesusGarciaRodriguez/dpabcCimplementation
+ */
 #ifndef G2_H
 #define G2_H
 
@@ -49,7 +59,7 @@ G2* hashToG2(const char *bytes, int n);
 /**
  * @brief Generates a G2 element from bytes (previously serialized). Has to be freed after usage
  * 
- * @param res Byte array of serialized element (assumed to be the correct length, i.e. g2ByteSyze())
+ * @param bytes Byte array of serialized element (assumed to be the correct length, i.e. g2ByteSyze())
  */
 G2 * g2FromBytes(const char *bytes);
 

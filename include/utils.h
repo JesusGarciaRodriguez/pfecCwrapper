@@ -1,3 +1,12 @@
+/**
+ * @file utils.h
+ * @author Jesús García Rodríguez
+ * @brief File with utilities
+ *
+ * This file defines utility methods, like secure random number generator
+ * 
+ * @see https://github.com/JesusGarciaRodriguez/dpabcCimplementation
+ */
 #ifndef UTILS_H
 #define UTILS_H
 

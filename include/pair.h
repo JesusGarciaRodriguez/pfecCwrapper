@@ -1,3 +1,12 @@
+/**
+ * @file pair.h
+ * @author Jesús García Rodríguez
+ * @brief File with method definitions for the pairing operation
+ *
+ * This file defines the methods for pairing, including a simple pair and optimized multi-pairings
+ * 
+ * @see https://github.com/JesusGarciaRodriguez/dpabcCimplementation
+ */
 #ifndef PAIR_H
 #define PAIR_H
 

@@ -1,3 +1,13 @@
+/**
+ * @file g1.h
+ * @author Jesús García Rodríguez
+ * @brief File with method definitions for the (EC) group 1 on a cryptographic pairing
+ *
+ * This file defines the type and methods for manipulating elements form the first group (additive notation) of a
+ * cryptographic pairing, including generators, serialization, addition, multiplication...
+ * 
+ * @see https://github.com/JesusGarciaRodriguez/dpabcCimplementation
+ */
 #ifndef G1_H
 #define G1_H
 
@@ -48,7 +58,7 @@ G1* hashToG1(const char *bytes, int n);
 /**
  * @brief Generates a G1 element from bytes (previously serialized). Has to be freed after usage
  * 
- * @param res Byte array of serialized element (assumed to be the correct length, i.e. g1ByteSyze())
+ * @param bytes Byte array of serialized element (assumed to be the correct length, i.e. g1ByteSyze())
  */
 G1 * g1FromBytes(const char *bytes);
 

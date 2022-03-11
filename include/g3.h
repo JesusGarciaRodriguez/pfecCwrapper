@@ -1,3 +1,13 @@
+/**
+ * @file g3.h
+ * @author Jesús García Rodríguez
+ * @brief File with method definitions for the (field subgroup) group 3 on a cryptographic pairing
+ *
+ * This file defines the type and methods for manipulating elements form the third group (multiplicative notation) of a
+ * cryptographic pairing, including serialization, multiplication...
+ * 
+ * @see https://github.com/JesusGarciaRodriguez/dpabcCimplementation
+ */
 #ifndef G3_H
 #define G3_H
 

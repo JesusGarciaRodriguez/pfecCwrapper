@@ -1,3 +1,13 @@
+/**
+ * @file Zp.h
+ * @brief File with method definitions for integers modulo p, with p prime (used in schemes that take advantage of EC crypto)
+ *
+ * @details This file defines the type and methods for manipulating integers modulo p, with p prime which will be decided at compile time
+ * depending on the instantiation of this wrapper library (depends on the needs of the pariring-friendly-EC based scheme)
+ * 
+ * @author Jesús García Rodríguez
+ * @see https://github.com/JesusGarciaRodriguez/dpabcCimplementation
+ */
 #ifndef ZP_H
 #define ZP_H
 #include <utils.h>
@@ -25,7 +35,7 @@ void zpToBytes(char *res, const Zp *a);
 /**
  * @brief Generates a Zp element from bytes (previously serialized). Has to be freed after usage
  * 
- * @param res Byte array of serialized element (assumed to be the correct length, i.e. zpByteSyze())
+ * @param bytes Byte array of serialized element (assumed to be the correct length, i.e. zpByteSyze())
  */
 Zp * zpFromBytes(const char *bytes);
 
@@ -57,7 +67,7 @@ Zp* zpRandom(ranGen *rg);
  * @brief Change value of Zp to random value
  * 
  * @param rg Random Generator
- * @param z Zp element, will be set to random value
+ * @param r Zp element, will be set to random value
  */
 void zpRandomValue(ranGen *rg, Zp *r);
 
