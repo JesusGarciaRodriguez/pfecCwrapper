@@ -9,13 +9,13 @@ add_library(
     )
 
     
-if (WIN64)
+if (WIN32)
     set_target_properties(
     ${PROJECT_NAME} 
         PROPERTIES 
         IMPORTED_LOCATION "${CMAKE_CURRENT_LIST_DIR}/core_win.a"
     )
-endif (WIN64)
+endif (WIN32)
 
 
 if (UNIX)
