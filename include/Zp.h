@@ -20,7 +20,7 @@ typedef struct ZpImpl Zp;
 
 
 /**
- * @brief Size of byte representation of BIG (when computing zpToBytes)
+ * @brief Size of byte representation of Zp element (when computing zpToBytes)
  */
 int zpByteSize();
 
