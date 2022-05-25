@@ -36,7 +36,7 @@ static void test_copies(void **state)
     rgFree(rng);
 }
 
-static void test_addition(void **state) //TODO, test using precomputed elements. How (establish common format for byte representation?)?
+static void test_addition(void **state) //TODO Test using precomputed elements.
 {
     char * seed="Seed_test_addition_0123456789";
     int seedLength=29;

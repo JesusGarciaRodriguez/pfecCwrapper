@@ -6,7 +6,7 @@
 #define P CURVE_Order_BLS12381
 
 extern const BIG_384_58 P;
-//TODO operations with P discard const (though it is not modified). Happens with other qualifiers too
+// Operations with P discard const (though it is not modified). Happens with other qualifiers too
 
 // TODO Not the most efficient. We could try to manage internally modules (e.g., not applying modulo until it is necessary because of underlying representation, slothfull/lazy reduction)
 
