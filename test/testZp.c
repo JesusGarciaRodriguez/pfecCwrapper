@@ -144,6 +144,6 @@ int main()
         cmocka_unit_test(test_multiplication),
         cmocka_unit_test(test_serial)
     };
-
+    cmocka_set_message_output(CM_OUTPUT_XML);
     return cmocka_run_group_tests(tests, NULL, NULL);
 }
