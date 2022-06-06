@@ -131,13 +131,14 @@ static void test_serial(void **state){
 
 int main()
 {
-    const struct CMUnitTest tests[] =
+    const struct CMUnitTest g1tests[] =
     {
         cmocka_unit_test(test_copies),
         cmocka_unit_test(test_addition),
         cmocka_unit_test(test_multiplication),
         cmocka_unit_test(test_serial)
     };
-
-    return cmocka_run_group_tests(tests, NULL, NULL);
+    //cmocka_set_message_output(CM_OUTPUT_XML);
+	// Define environment variable CMOCKA_XML_FILE=testresults/libc.xml 
+    return cmocka_run_group_tests(g1tests, NULL, NULL);
 }

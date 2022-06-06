@@ -120,11 +120,12 @@ static void test_multipair(void **state)
 
 int main()
 {
-    const struct CMUnitTest tests[] =
+    const struct CMUnitTest pairtests[] =
     {
         cmocka_unit_test(test_pairing),
         cmocka_unit_test(test_multipair)
     };
-
-    return cmocka_run_group_tests(tests, NULL, NULL);
+    //cmocka_set_message_output(CM_OUTPUT_XML);
+	// Define environment variable CMOCKA_XML_FILE=testresults/libc.xml 
+    return cmocka_run_group_tests(pairtests, NULL, NULL);
 }
