@@ -3,6 +3,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #define CEIL(a,b) (((a)-1)/(b)+1)
+#define MULNBREAKPOINT 12 // Experimentally computed value, until this point naive n-multiplication is faster (may vary depending on deployment)
+
 
 // Methods for hashing from AMCL, following https://datatracker.ietf.org/doc/draft-irtf-cfrg-hash-to-curve/, until they are fully integrated/standardized
 /*
