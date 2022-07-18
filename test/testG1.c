@@ -137,8 +137,8 @@ static void test_muln(void **state){
     G1 *res1, *res2;
     G1 *auxG1=g1Generator();
     Zp *auxZp=zpFromInt(0);
-    G1 *bases[n];
-    Zp *scalars[n];
+    G1 **bases=malloc(n*sizeof(G1*));
+    Zp **scalars=malloc(n*sizeof(Zp*));
     for(int i=0;i<n;i++){
         scalars[i]=zpRandom(rng);
         bases[i]=g1Generator();
@@ -157,11 +157,13 @@ static void test_muln(void **state){
     g1Free(res1);
     g1Free(res2);
     g1Free(auxG1);
-    g1Free(auxZp);
+    zpFree(auxZp);
     for(int i=0;i<n;i++){
         g1Free(bases[i]);
         zpFree(scalars[i]);
     }
+    free(bases);
+    free(scalars);
     rgFree(rng);
 }
 
