@@ -122,6 +122,8 @@ void g1InvMul(G1* a, const Zp* b){
 }
 
 G1* g1Muln(const G1* a[], const Zp* b[], int n){
+    if(n==0)
+        return g1Identity();
     G1 *r=malloc(sizeof(G1));
     r->p=malloc(sizeof(ECP_BLS12381));
     if(n<MULNBREAKPOINT){
@@ -133,6 +135,7 @@ G1* g1Muln(const G1* a[], const Zp* b[], int n){
             ECP_BLS12381_mul(aux,b[i]->z); 
             ECP_BLS12381_add(r->p,aux);
         }
+        free(aux);
         return r;
     }
     ECP_BLS12381* aecp=malloc(n*sizeof(ECP_BLS12381));
