@@ -24,14 +24,16 @@ long pedersenBenchmark(int n, ranGen * rng){
     G1 *h=g1Generator();
     g1Mul(g,aux);
     zpRandomValue(rng,aux);
-    g1Mul(g,aux);
+    g1Mul(h,aux);
     clock_t start_time = clock();
     G1 *aux1g=g1Copy(g);
     G1 *aux2h=g1Copy(h);
     for(int i=0;i<n;i++){
-        clock_t start_time1=clock();
+        zpRandomValue(rng,aux);
+        g1Mul(g,aux);
+        zpRandomValue(rng,aux2);
+        g1Mul(h,aux2);
         pedersencommit(aux1g,aux2h,g,h,aux,aux2);
-        //printf("i:%d, %lf\n",i,(double)(clock() - start_time1) / CLOCKS_PER_SEC);
     }
     g1Free(g);
     g1Free(h);
@@ -79,7 +81,7 @@ void checkMulnTimes(ranGen * rng, int start, int step, int max, int nrepeats){ /
             g1Free(res1);
         }
         end_time=clock();
-        printf("NAIVE: Done in %f milliseconds, for n=%d\n",(double) (end_time-start_time)/ CLOCKS_PER_SEC,n);
+        printf("NAIVE: Done in %f seconds, for n=%d\n",(double) (end_time-start_time)/ CLOCKS_PER_SEC,n);
         res1=naiveMuln(bases,scalars,n);
         start_time = clock();
         for(int j=0;j<nrepeats;j++){
@@ -87,7 +89,7 @@ void checkMulnTimes(ranGen * rng, int start, int step, int max, int nrepeats){ /
             g1Free(res2);
         }
         end_time=clock();
-        printf("MULN: Done in %f milliseconds, for n=%d\n",(double) (end_time-start_time)/ CLOCKS_PER_SEC,n);
+        printf("MULN: Done in %f seconds, for n=%d\n",(double) (end_time-start_time)/ CLOCKS_PER_SEC,n);
         res2=g1Muln(bases,scalars,n);
         printf("Comparison result %d\n",g1Equals(res1,res2));
         g1Free(res1);
@@ -106,9 +108,9 @@ void checkMulnTimes(ranGen * rng, int start, int step, int max, int nrepeats){ /
 int main() {
     char bytes[]="RandomBytes";
     ranGen *rng=rgInit(bytes,sizeof(bytes)/sizeof(bytes[0]));
-    int n=400;
-    //printf("Done in %f milliseconds\n",(double) pedersenBenchmark(n,rng)/ CLOCKS_PER_SEC);
-    checkMulnTimes(rng,8,1,16,50);
+    int n=10000;
+    printf("Done in %f seconds\n",(double) pedersenBenchmark(n,rng)/ CLOCKS_PER_SEC);
+    //checkMulnTimes(rng,400,1,401,10);
     rgFree(rng);
     return 0;
 }
