@@ -175,11 +175,13 @@ static void test_mul_lookup(void **state)
     ranGen * rng=rgInit(seed,seedLength);
     Zp* z1=zpRandom(rng);
     G1* g=g1Generator(); 
+    G1* g2=g1Generator();
+    g1Add(g2,g2);
     G1* res1;
-    int n=zpNbits(z1);
+    int n=256;
     G1** lt=g1CompLookupTable(g,n);
-    g1Mul(g,z1);
     res1=g1MulLookup(lt,z1);
+    g1Mul(g,z1);
     assert_true(g1Equals(g,res1));
     g1Free(g);
     zpFree(z1);
