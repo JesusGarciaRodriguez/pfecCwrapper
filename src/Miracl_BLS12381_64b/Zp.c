@@ -56,6 +56,12 @@ void zpRandomValue(ranGen *rg, Zp *r){
     BIG_384_58_randomnum(r->z,P,rg->rg);
 }
 
+Zp* zpModulus(){
+    Zp *r=malloc(sizeof(Zp));
+    BIG_384_58_copy(r->z,P);
+    return r;
+}
+
 void zpAdd (Zp *a, const Zp *b){
     // Have to be careful with this kind of call (add method supports "overwriting", but need to investigate whether the whole library is designed that way)
     BIG_384_58_modadd(a->z,a->z,b->z,P); 
@@ -64,7 +70,7 @@ void zpAdd (Zp *a, const Zp *b){
 void zpSub(Zp* a, const Zp* b){
     if(BIG_384_58_comp(a->z,b->z)<0){
         BIG_384_58 aux;
-         // First ensure that LHS and RHS are reduce mod p
+         // First ensure that LHS and RHS are reduced mod p
         BIG_384_58_mod(a->z,P);
         BIG_384_58_mod(b->z,P);
          // Reverse the LHS and RHS to get the absolute value of the subtraction
@@ -85,9 +91,30 @@ void zpNeg(Zp* a){
     BIG_384_58_modneg(a->z,a->z,P);
 }
 
+
+int zpNbits(Zp* a){
+    return BIG_384_58_nbits(a);
+}
+
+int zpParity(Zp* a){
+    return BIG_384_58_parity(a);
+}
+
+
+void zpDouble(Zp* a){
+    BIG_384_58_norm(a);
+    BIG_384_58_fshl(a,1);
+}
+
+
+int zpHalf(Zp* a){
+    BIG_384_58_norm(a);
+    return BIG_384_58_fshr(a,1);
+}
+
 int zpEquals(const Zp* a, const Zp* b){
-    BIG_384_58_mod(a->z,P);
-    BIG_384_58_mod(b->z,P);
+    BIG_384_58_norm(a->z);
+    BIG_384_58_norm(b->z);
     return BIG_384_58_comp(a->z,b->z)==0;
 }
 
